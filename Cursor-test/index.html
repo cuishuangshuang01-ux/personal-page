@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>你好，我是 UX 设计师崔泡泡</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background-color: #f9fafb;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(196, 181, 253, 0.35) 0, transparent 55%),
+        radial-gradient(circle at 80% 0%, rgba(248, 187, 208, 0.35) 0, transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(191, 219, 254, 0.35) 0, transparent 60%);
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(249, 250, 251, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .top-nav-brand {
+      font-weight: 600;
+      font-size: 14px;
+      color: #111827;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .top-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .top-nav-link {
+      position: relative;
+      padding-bottom: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.15s ease;
+    }
+
+    .top-nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+      transition: width 0.2s ease;
+    }
+
+    .top-nav-link:hover {
+      color: #111827;
+    }
+
+    .top-nav-link:hover::after {
+      width: 100%;
+    }
+
+    .page-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px 40px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      padding: 40px 40px;
+      border-radius: 16px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+      max-width: 720px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+      color: #000000;
+    }
+
+    .intro {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .tag {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.06);
+      color: #1d4ed8;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+      color: #fdfcff;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 30px rgba(168, 85, 247, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(168, 85, 247, 0.65);
+      filter: brightness(1.03);
+    }
+
+    .button:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 24px rgba(168, 85, 247, 0.4);
+      filter: brightness(0.98);
+    }
+
+    .works {
+      margin-top: 32px;
+      text-align: left;
+    }
+
+    .works-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 14px;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .work-card {
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 12px 12px 14px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .work-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(124, 58, 237, 0.07);
+      color: #6d28d9;
+    }
+
+    .work-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #020617;
+    }
+
+    .work-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #4b5563;
+    }
+
+    @media (max-width: 640px) {
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        margin: 16px;
+        padding: 28px 22px;
+      }
+
+      .title {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav" aria-label="主导航">
+    <div class="top-nav-inner">
+      <div class="top-nav-brand">CUI PAOPAO</div>
+      <nav class="top-nav-links">
+        <a href="#" class="top-nav-link">首页</a>
+        <a href="#" class="top-nav-link">产品</a>
+        <a href="#" class="top-nav-link">团队</a>
+        <a href="#" class="top-nav-link">案例</a>
+        <a href="#" class="top-nav-link">联系我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="card">
+      <h1 class="title">你好，我是 UX 设计师崔泡泡</h1>
+    <p class="intro">
+      我是一名专注于用户体验与视觉设计的设计师，喜欢用简洁的界面和细腻的交互解决复杂的问题，让产品在好用的基础上更好看、更有个性。
+    </p>
+    <section class="tags" aria-label="我的技能">
+      <span class="tag">界面设计 UI</span>
+      <span class="tag">用户体验 UX</span>
+      <span class="tag">品牌视觉</span>
+    </section>
+    <button class="button" type="button">联系我</button>
+
+    <section class="works" aria-label="我的作品">
+      <h2 class="works-title">部分作品一览</h2>
+      <div class="works-grid">
+        <article class="work-card">
+          <span class="work-tag">App 设计</span>
+          <h3 class="work-title">极简习惯养成 App</h3>
+          <p class="work-desc">用更轻的视觉和流程，让用户在不被打扰的前提下，专注养成一个小习惯。</p>
+        </article>
+        <article class="work-card">
+          <span class="work-tag">Web 体验</span>
+          <h3 class="work-title">创意作品集官网</h3>
+          <p class="work-desc">为创意从业者打造的单页作品集模板，突出视觉冲击力与信息层级。</p>
+        </article>
+        <article class="work-card">
+          <span class="work-tag">产品重设计</span>
+          <h3 class="work-title">企业数据后台仪表盘</h3>
+          <p class="work-desc">重构信息架构与配色系统，让复杂指标在深色界面中也能一眼读懂。</p>
+        </article>
+      </div>
+    </section>
+    </section>
+  </main>
+</body>
+</html>
+
